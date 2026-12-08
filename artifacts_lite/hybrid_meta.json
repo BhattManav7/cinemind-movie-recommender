@@ -1,0 +1,57 @@
+{
+  "catalog_size": 29912,
+  "total_ratings": 123883,
+  "total_users": 1200,
+  "warm_rated_movies": 9504,
+  "tfidf_vocab_size": 35000,
+  "svd_factors": 48,
+  "cross_validation_5fold": {
+    "baseline_rmse": 0.8274,
+    "baseline_mae": 0.6756,
+    "svd_rmse": 0.6575,
+    "svd_mae": 0.5282,
+    "fold_baseline_rmses": [
+      0.8273,
+      0.8309,
+      0.826,
+      0.8242,
+      0.8287
+    ],
+    "fold_svd_rmses": [
+      0.657,
+      0.6594,
+      0.6555,
+      0.6585,
+      0.6569
+    ]
+  },
+  "ranking_and_coverage": {
+    "n_eval_users": 1169,
+    "k": 10,
+    "cf_only": {
+      "precision_at_k": 0.484,
+      "ndcg_at_k": 0.4952,
+      "user_feed_unique_items": 154,
+      "max_catalog_coverage_pct": 31.46
+    },
+    "cbf_only": {
+      "precision_at_k": 0.4047,
+      "ndcg_at_k": 0.3672
+    },
+    "hybrid": {
+      "precision_at_k": 0.5163,
+      "ndcg_at_k": 0.5431,
+      "user_feed_unique_items": 623,
+      "catalog_coverage_pct": 99.58,
+      "recommendable_titles": 29787,
+      "total_catalog_titles": 29912
+    }
+  },
+  "weights": {
+    "cf_weight": 0.62,
+    "cbf_weight": 0.3,
+    "quality_weight": 0.08,
+    "cold_start_slots": 2
+  },
+  "elapsed_seconds": 60.86
+}

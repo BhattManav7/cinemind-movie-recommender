@@ -1,0 +1,9 @@
+TMDB_movie_dataset_v11.csv
+data/
+artifacts/
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log

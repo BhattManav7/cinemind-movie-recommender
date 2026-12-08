@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CINEMIND — Hybrid AI Movie Streaming & Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Ambient Purple Cinema Backlight -->
+  <div class="ambient-glow ambient-glow--top"></div>
+  <div class="ambient-glow ambient-glow--right"></div>
+
+  <!-- Floating Rounded Pill Navigation Bar -->
+  <header class="topbar-wrap">
+    <nav class="topbar">
+      <div class="topbar__left">
+        <a href="#top" class="brand" id="brandHomeBtn">
+          <span class="brand__dot"></span>
+          <span class="brand__wordmark">CINEMIND</span>
+        </a>
+        <div class="nav-links">
+          <button class="nav-pill is-active" data-nav="home">Home</button>
+          <button class="nav-pill" data-nav="studio">For You <span class="nav-pill__spark">AI</span></button>
+          <button class="nav-pill" data-nav="genres">Browse</button>
+          <button class="nav-pill" id="openMetricsBtn">ML Engine</button>
+        </div>
+      </div>
+
+      <div class="topbar__right">
+        <div class="search-pill" id="searchBoxWrap">
+          <svg class="search-pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search 29,900+ movies, themes, keywords..."
+            autocomplete="off"
+          />
+          <button class="search-pill__clear hidden" id="clearSearchBtn" aria-label="Clear search">&times;</button>
+        </div>
+
+        <button class="ratings-badge-btn" id="myRatingsJumpBtn" title="View your rated movies & AI feed">
+          <span class="ratings-badge-btn__star">&#9733;</span>
+          <span>Rated</span>
+          <span class="ratings-badge-btn__count" id="ratedCountBadge">4</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main-container" id="top">
+    <!-- Genre Filter Strip -->
+    <section class="genre-strip-section" id="genresSection">
+      <div class="genre-strip" id="genreStrip">
+        <button class="genre-chip is-active" data-genre="">All Cinema</button>
+        <button class="genre-chip" data-genre="Action">Action</button>
+        <button class="genre-chip" data-genre="Science Fiction">Sci-Fi</button>
+        <button class="genre-chip" data-genre="Thriller">Thriller</button>
+        <button class="genre-chip" data-genre="Crime">Crime &amp; Heist</button>
+        <button class="genre-chip" data-genre="Drama">Drama</button>
+        <button class="genre-chip" data-genre="Mystery">Mystery</button>
+        <button class="genre-chip" data-genre="Animation">Animation</button>
+        <button class="genre-chip" data-genre="Comedy">Comedy</button>
+        <button class="genre-chip" data-genre="Adventure">Adventure</button>
+        <button class="genre-chip" data-genre="Horror">Horror</button>
+        <button class="genre-chip" data-genre="Romance">Romance</button>
+      </div>
+    </section>
+
+    <!-- Live Search & Filter Results Grid (Hidden when not searching/filtering) -->
+    <section class="search-results-panel hidden" id="searchResultsSection">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-tag">CATALOG EXPLORER</span>
+          <h2 class="section-title" id="searchResultsTitle">Search Results</h2>
+        </div>
+        <button class="btn-glass-pill" id="exitSearchBtn">Back to Cinema Feed</button>
+      </div>
+      <div class="movie-grid" id="searchResultsGrid"></div>
+    </section>
+
+    <!-- Cinematic Rounded Hero Billboard -->
+    <section class="hero-stage" id="heroSection">
+      <div class="hero-card" id="heroCard">
+        <div class="hero-card__backdrop" id="heroBackdrop"></div>
+        <div class="hero-card__vignette"></div>
+
+        <div class="hero-card__content">
+          <div class="hero-badges">
+            <span class="badge-pill badge-pill--match" id="heroMatchBadge">98% Hybrid Match</span>
+            <span class="badge-pill badge-pill--rating" id="heroRatingBadge">&#9733; 8.4 TMDB</span>
+            <span class="badge-pill badge-pill--meta" id="heroYearRuntime">2010 &bull; 148m</span>
+          </div>
+
+          <h1 class="hero-title" id="heroTitle">INCEPTION</h1>
+          <p class="hero-tagline" id="heroTagline"></p>
+          <p class="hero-overview" id="heroOverview">Loading cinematic catalog...</p>
+
+          <div class="hero-genres" id="heroGenres"></div>
+
+          <div class="hero-actions">
+            <button class="btn-primary-pill" id="heroDetailsBtn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+              <span>Trailer &amp; Details</span>
+            </button>
+            <button class="btn-glass-pill" id="heroSimilarBtn">
+              <span>More Like This</span>
+            </button>
+            <div class="quick-rate-pill" id="heroQuickRate" title="Rate to update your AI recommendations">
+              <span class="quick-rate-pill__label">Rate:</span>
+              <div class="star-group" id="heroStars"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Carousel Dots -->
+        <div class="hero-dots" id="heroDots"></div>
+      </div>
+    </section>
+
+    <!-- AI Hybrid Personalization Studio ("Recommended For You") -->
+    <section class="ai-studio-panel" id="aiStudioSection">
+      <div class="ai-studio-header">
+        <div>
+          <div class="eyebrow-row">
+            <span class="pulse-dot"></span>
+            <span class="eyebrow-tag">LIVE HYBRID RECOMMENDER &bull; BIASED SVD + TF-IDF</span>
+          </div>
+          <h2 class="section-title">Recommended For You</h2>
+          <p class="section-subtitle">
+            Pick a taste persona or rate any movie &#9733; across the catalog to run real-time online SVD fold-in &amp; TF-IDF re-ranking.
+          </p>
+        </div>
+
+        <div class="ai-studio-controls">
+          <button class="btn-glass-pill btn-glass-pill--sm" id="toggleWeightsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+              <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+              <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line>
+              <line x1="17" y1="16" x2="23" y2="16"></line>
+            </svg>
+            <span>Tune AI Weights</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Instant Taste Persona Chips -->
+      <div class="persona-row" id="personaRow"></div>
+
+      <!-- Collapsible Hybrid Weight Sliders Drawer -->
+      <div class="weights-drawer hidden" id="weightsDrawer">
+        <div class="weight-slider-card">
+          <div class="weight-slider-card__top">
+            <span>Collaborative Filtering (Biased SVD)</span>
+            <strong id="cfWeightVal">62%</strong>
+          </div>
+          <input type="range" id="cfWeightSlider" min="0" max="100" value="62" />
+          <small>Community latent factors &amp; user/item biases</small>
+        </div>
+
+        <div class="weight-slider-card">
+          <div class="weight-slider-card__top">
+            <span>Content-Based Filtering (TF-IDF)</span>
+            <strong id="cbfWeightVal">30%</strong>
+          </div>
+          <input type="range" id="cbfWeightSlider" min="0" max="100" value="30" />
+          <small>35,000-term genre, keyword &amp; theme cosine match</small>
+        </div>
+
+        <div class="weight-slider-card weight-slider-card--toggle">
+          <div class="weight-slider-card__top">
+            <span>Long-Tail Cold-Start Discovery</span>
+            <label class="pill-switch">
+              <input type="checkbox" id="coldStartToggle" checked />
+              <span class="pill-switch__track"></span>
+            </label>
+          </div>
+          <small>Surfaces unrated hidden gems from the 29,912 catalog (99.6% coverage)</small>
+        </div>
+      </div>
+
+      <!-- Active User Taste Seeds Bar -->
+      <div class="rated-seeds-bar" id="ratedSeedsBar"></div>
+
+      <!-- Personalized Hybrid Carousel -->
+      <div class="swimlane-wrap">
+        <button class="carousel-nav carousel-nav--prev" data-target="personalRecTrack" aria-label="Scroll left">&#8249;</button>
+        <div class="swimlane-track" id="personalRecTrack"></div>
+        <button class="carousel-nav carousel-nav--next" data-target="personalRecTrack" aria-label="Scroll right">&#8250;</button>
+      </div>
+    </section>
+
+    <!-- Dynamic Curated Swimlane Carousels -->
+    <div id="curatedRowsContainer"></div>
+  </main>
+
+  <!-- Rounded Movie Detail, Live Trailer & Hybrid "More Like This" Modal -->
+  <div class="modal-backdrop hidden" id="movieModal">
+    <div class="modal-sheet" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="closeMovieModalBtn" aria-label="Close modal">&times;</button>
+
+      <div class="modal-hero" id="modalHero">
+        <div class="modal-hero__vignette"></div>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-main-grid">
+          <div class="modal-poster-col">
+            <div class="modal-poster-frame" id="modalPosterFrame"></div>
+          </div>
+
+          <div class="modal-info-col">
+            <div class="hero-badges" id="modalBadges"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-tagline" id="modalTagline"></p>
+            <p class="modal-overview" id="modalOverview"></p>
+
+            <div class="modal-meta-pills" id="modalMetaPills"></div>
+
+            <div class="modal-action-bar">
+              <button class="btn-primary-pill hidden" id="modalWatchTrailerBtn">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M8 5v14l11-7z"/></svg>
+                <span>Play Official Trailer</span>
+              </button>
+              <div class="quick-rate-pill">
+                <span class="quick-rate-pill__label">Your Rating:</span>
+                <div class="star-group" id="modalRateStars"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Rounded YouTube Trailer Container -->
+        <div class="trailer-embed-box hidden" id="trailerEmbedBox"></div>
+
+        <!-- Live TMDB Cast Strip -->
+        <div class="modal-subblock hidden" id="modalCastSection">
+          <h3 class="subblock-title">Top Cast <span class="subblock-tag">Live TMDB API</span></h3>
+          <div class="cast-strip" id="modalCastStrip"></div>
+        </div>
+
+        <!-- Hybrid Item-to-Item Recommendations -->
+        <div class="modal-subblock">
+          <h3 class="subblock-title">
+            More Like This
+            <span class="subblock-tag">72% TF-IDF Content + 20% SVD Latent + 8% Bayesian</span>
+          </h3>
+          <div class="modal-similar-grid" id="modalSimilarGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ML Architecture & Evaluation Benchmarks Modal -->
+  <div class="modal-backdrop hidden" id="metricsModal">
+    <div class="modal-sheet modal-sheet--compact" role="dialog" aria-modal="true">
+      <button class="modal-close-btn" id="closeMetricsModalBtn" aria-label="Close metrics">&times;</button>
+      <div class="metrics-modal-inner">
+        <span class="eyebrow-tag">UNDER THE HOOD &bull; REPRODUCIBLE ML BENCHMARKS</span>
+        <h2 class="modal-title">CineMind Hybrid ML Engine</h2>
+        <p class="section-subtitle">
+          Trained &amp; evaluated on 29,912 cleaned TMDB feature films using 5-Fold Cross-Validation and leak-free 80/20 per-user holdout splits.
+        </p>
+
+        <div class="kpi-grid" id="metricsKpiGrid"></div>
+
+        <div class="benchmark-compare-box">
+          <h3 class="subblock-title">Standalone Baselines vs. Weighted Hybrid (Top-10 Holdout)</h3>
+          <div class="compare-bars" id="metricsCompareBars"></div>
+        </div>
+
+        <div class="user-inspector-box">
+          <div class="user-inspector-header">
+            <div>
+              <h3 class="subblock-title">Inspect Pre-Trained Benchmark User (#1 – #1200)</h3>
+              <p class="section-subtitle">Load any training user's historical 5★ favorites into the live feed.</p>
+            </div>
+            <div class="user-Load-controls">
+              <input type="number" id="benchmarkUserIdInput" min="1" max="1200" value="42" class="pill-number-input" />
+              <button class="btn-primary-pill btn-primary-pill--sm" id="loadBenchmarkUserBtn">Load User Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="brand">
+        <span class="brand__dot"></span>
+        <span class="brand__wordmark">CINEMIND</span>
+      </div>
+      <p>Hybrid Movie Recommendation System &bull; Biased SVD + 35k TF-IDF + Live TMDB v3 API &bull; Built by Manav Bhatt</p>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

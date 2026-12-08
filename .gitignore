@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+TMDB_movie_dataset_v11.csv
+data/
+artifacts/
+*.log
+.DS_Store
